@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Viewfinder</string>
+    <string name="camera_permission_title">Camera Access</string>
+    <string name="camera_permission_body">Enable the camera to compose live scenes, scan light and framing, and shoot directly into the Darkroom.</string>
+    <string name="camera_permission_action">Enable Camera</string>
+    <string name="sample_scenes_action">Use Sample Scenes</string>
+    <string name="paywall_disclosure">Preview mode: selecting a plan activates Viewfinder Pro locally for testing all film stocks and gallery frames without charging your account.</string>
+    <string name="scan_action">Scan</string>
+    <string name="draw_frame_action">Draw Frame</string>
+    <string name="ready_to_shoot">READY</string>
+</resources>

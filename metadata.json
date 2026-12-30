@@ -1,0 +1,6 @@
+{
+  "name": "Viewfinder",
+  "description": "Minimalist monochrome editorial camera and darkroom studio with AI scene scanning, live framing guidance, film looks, and gallery mats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
