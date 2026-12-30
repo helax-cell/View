@@ -81,13 +81,14 @@ jobs:
       - name: Ensure Gradle wrapper is executable
         run: chmod +x gradlew
 
-      - name: Accept Android SDK licenses and build signed release APK
+      - - name: Accept Android SDK licenses and build signed release APK
         run: |
           set -euo pipefail
           SDK_MANAGER="$(command -v sdkmanager || echo "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager")"
           if [[ -x "$SDK_MANAGER" ]]; then
             yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
           fi
+          ./gradlew :app:assembleRelease --no-daemon
       - name: Determine release tag and rename APK
         id: meta
         env:
