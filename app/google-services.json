@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "42050082929",
+    "project_id": "gen-lang-client-0261640755",
+    "storage_bucket": "gen-lang-client-0261640755.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:42050082929:android:a6db451b1cdfd0473563d0",
+        "android_client_info": {
+          "package_name": "com.aistudio.viewfinder.kqvzmr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZRxGatCyxpibBiSbaNWuDR9OC_nVt_68"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
