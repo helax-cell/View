@@ -1,7 +1,6 @@
 name: Build & Release Android APK
 
 on:
-  # Run manually from GitHub -> Actions -> "Build & Release Android APK" -> Run workflow
   workflow_dispatch:
     inputs:
       release_tag:
@@ -12,7 +11,6 @@ on:
         description: "Short note for this release (optional)"
         required: false
         type: string
-  # Also runs automatically whenever you push a version tag like v1.0.0
   push:
     tags:
       - "v*"
@@ -35,8 +33,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -58,8 +54,6 @@ jobs:
             echo "mode=persistent" >> "$GITHUB_OUTPUT"
             echo "Using persistent release keystore from GitHub Secrets."
           else
-            # Fallback for users without a PC/keystore yet: generates a fresh random signing key
-            # solely for this release build (never hardcoded, never committed).
             GEN_PASS="$(openssl rand -hex 24)"
             echo "::add-mask::$GEN_PASS"
             keytool -genkeypair \
@@ -81,7 +75,7 @@ jobs:
       - name: Ensure Gradle wrapper is executable
         run: chmod +x gradlew
 
-      - - name: Accept Android SDK licenses and build signed release APK
+      - name: Accept Android SDK licenses and build signed release APK
         run: |
           set -euo pipefail
           SDK_MANAGER="$(command -v sdkmanager || echo "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager")"
@@ -89,6 +83,7 @@ jobs:
             yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
           fi
           ./gradlew :app:assembleRelease --no-daemon
+
       - name: Determine release tag and rename APK
         id: meta
         env:
